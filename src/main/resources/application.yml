@@ -1,0 +1,62 @@
+spring:
+  application:
+    name: urbanlink-ai
+
+  # ── Database ────────────────────────────────────────────────────────────────
+  datasource:
+    url: ${DB_URL:jdbc:h2:mem:urbanlink;DB_CLOSE_DELAY=-1}
+    username: ${DB_USERNAME:sa}
+    password: ${DB_PASSWORD:}
+    driver-class-name: ${DB_DRIVER:org.h2.Driver}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  # H2 Console (dev only — disable in production)
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  # ── Spring AI ───────────────────────────────────────────────────────────────
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      chat:
+        options:
+          model: gpt-4o
+          temperature: 0.3   # lower = more deterministic for order taking
+
+# ── Twilio / WhatsApp ────────────────────────────────────────────────────────
+twilio:
+  account-sid: ${TWILIO_ACCOUNT_SID}
+  auth-token: ${TWILIO_AUTH_TOKEN}
+  whatsapp:
+    from: ${TWILIO_WHATSAPP_FROM:+14155238886}   # Twilio sandbox number
+    to: ${AGENT_WHATSAPP_NUMBER:+254141355101}    # Urban Link agent number
+  webhook:
+    validate-signature: ${TWILIO_VALIDATE_SIGNATURE:true}  # Set false only in local dev
+
+# ── App Settings ─────────────────────────────────────────────────────────────
+urbanlink:
+  chat:
+    memory-size: 20
+    rate-limit:
+        max-messages-per-minute: 10
+
+
+    # last N messages retained per session
+
+# ── Logging ──────────────────────────────────────────────────────────────────
+logging:
+  level:
+    com.urbanlink: DEBUG
+    org.springframework.ai: INFO
+
+server:
+  port: 8080

@@ -1,0 +1,26 @@
+# Test profile — uses H2 in-memory DB, mocks Twilio
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY:test-key}
+      chat:
+        options:
+          model: gpt-4o
+
+twilio:
+  account-sid: test-sid
+  auth-token: test-token
+  whatsapp:
+    from: +14155238886
+    to: +254141355101
+  webhook:
+    validate-signature: false   # Disable in tests — no real Twilio requests
